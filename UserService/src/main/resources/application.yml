@@ -1,0 +1,37 @@
+server:
+  port: 8104
+
+spring:
+  application:
+    name: UserService
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:49152/InfiniteChat?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: gK3T9n%q2M@j7Z4
+  data:
+    redis:
+      database: 2
+      host: localhost
+      port: 59000
+      password: e65K4t8w2
+      timeout: 30000
+  mail:
+    host: smtp.qq.com  # ?QQ????
+    port: 587
+    username: 2429849077@qq.com # ??????
+    password: neouhduqbtxhecdj # ??SMTP???
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+
+mybatis-plus:
+  global-config:
+    db-config:
+      logic-delete-field: isDelete
+      logic-delete-value: 1
+      logic-not-delete-value: 0
