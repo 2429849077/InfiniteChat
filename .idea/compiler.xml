@@ -6,26 +6,26 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="InitProject" />
+        <module name="UserService" />
         <module name="GateWay" />
-        <module name="InfinteChat-Agent" />
         <module name="OfflineDataService" />
         <module name="RealTimeService" />
         <module name="RedPacketService" />
+        <module name="AiService" />
         <module name="Common" />
       </profile>
     </annotationProcessing>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="AiService" options="-parameters" />
       <module name="Common" options="-parameters" />
       <module name="GateWay" options="-parameters" />
       <module name="InfiniteChat" options="" />
-      <module name="InfinteChat-Agent" options="-parameters" />
-      <module name="InitProject" options="-parameters" />
       <module name="OfflineDataService" options="-parameters" />
       <module name="RealTimeService" options="-parameters" />
       <module name="RedPacketService" options="-parameters" />
+      <module name="UserService" options="-parameters" />
     </option>
   </component>
 </project>
