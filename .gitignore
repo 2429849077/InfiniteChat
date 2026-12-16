@@ -2,3 +2,5 @@
 /Common/target/
 /RealTimeService/target/
 /UserService/target/
+target/
+.env
