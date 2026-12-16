@@ -1,4 +1,4 @@
-package com.shanyangcode.infintechatagent.guardrail;
+package com.shanyangcode.aiservice.guardrail;
 
 import dev.langchain4j.data.message.UserMessage;
 import dev.langchain4j.guardrail.InputGuardrail;

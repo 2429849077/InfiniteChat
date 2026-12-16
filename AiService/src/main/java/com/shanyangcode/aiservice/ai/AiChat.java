@@ -1,6 +1,6 @@
-package com.shanyangcode.infintechatagent.ai;
+package com.shanyangcode.aiservice.ai;
 
-import com.shanyangcode.infintechatagent.guardrail.SafeInputGuardrail;
+import com.shanyangcode.aiservice.guardrail.SafeInputGuardrail;
 import dev.langchain4j.service.MemoryId;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;

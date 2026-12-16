@@ -2,12 +2,12 @@ package com.shanyangcode.UserServiceApplication.service.impl;
 
 import java.util.concurrent.TimeUnit;
 
+import com.shanyangcode.common.common.ErrorCode;
+import com.shanyangcode.common.exception.ThrowUtils;
 import io.jsonwebtoken.Claims;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.shanyangcode.UserServiceApplication.common.ErrorCode;
 import com.shanyangcode.UserServiceApplication.constant.UserConstant;
-import com.shanyangcode.UserServiceApplication.exception.ThrowUtils;
 import com.shanyangcode.UserServiceApplication.mapper.UserMapper;
 import com.shanyangcode.UserServiceApplication.model.User;
 import com.shanyangcode.UserServiceApplication.model.dto.UserLoginCodeRequest;
@@ -45,7 +45,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     public void sendCaptcha(String targetEmail) {
         // 检查是否在5分钟内已发送验证码
         String existingCode = stringRedisTemplate.opsForValue().get(targetEmail);
-        ThrowUtils.throwIf(StringUtils.isNotBlank(existingCode), ErrorCode.LOGIN_SEND_CODE_ERROR);
+        ThrowUtils.throwIf(StringUtils.isNotBlank(existingCode), ErrorCode.LOGIN_ERROR_CODE);
         String code = RandomCodeUtil.getRandomCode();
         emailUtil.sendEmail(targetEmail, code);
         stringRedisTemplate.opsForValue().set(targetEmail, code, UserConstant.CAPTCHA_EXPIRE_TIME, TimeUnit.MINUTES);
@@ -66,7 +66,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
 
         //判断两次密码是否一致
-        ThrowUtils.throwIf(!userRegisterRequest.getConfirmPassword().equals(userRegisterRequest.getPassword()), ErrorCode.LOGIN_PASSWORD_ERROR);
+        ThrowUtils.throwIf(!userRegisterRequest.getConfirmPassword().equals(userRegisterRequest.getPassword()), ErrorCode.LOGIN_ERROR);
 
         // 生成密码
         String password = userRegisterRequest.getPassword();

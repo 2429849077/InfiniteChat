@@ -1,4 +1,4 @@
-package com.shanyangcode.infintechatagent.tool;
+package com.shanyangcode.aiservice.tool;
 
 import java.io.IOException;
 import java.nio.file.Files;

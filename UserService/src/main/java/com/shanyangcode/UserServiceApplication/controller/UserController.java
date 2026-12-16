@@ -1,10 +1,6 @@
 package com.shanyangcode.UserServiceApplication.controller;
 
-import com.shanyangcode.UserServiceApplication.common.BaseResponse;
-import com.shanyangcode.UserServiceApplication.common.ErrorCode;
-import com.shanyangcode.UserServiceApplication.common.ResultUtils;
 import com.shanyangcode.UserServiceApplication.constant.UserConstant;
-import com.shanyangcode.UserServiceApplication.exception.ThrowUtils;
 import com.shanyangcode.UserServiceApplication.model.dto.UserLoginCodeRequest;
 import com.shanyangcode.UserServiceApplication.model.dto.UserLoginPasswordRequest;
 import com.shanyangcode.UserServiceApplication.model.dto.UserRegisterRequest;
@@ -12,6 +8,10 @@ import com.shanyangcode.UserServiceApplication.model.vo.LoginAndRegisterResponse
 import com.shanyangcode.UserServiceApplication.model.vo.TokenResponse;
 import com.shanyangcode.UserServiceApplication.service.UserService;
 
+import com.shanyangcode.common.common.BaseResponse;
+import com.shanyangcode.common.common.ErrorCode;
+import com.shanyangcode.common.common.ResultUtils;
+import com.shanyangcode.common.exception.ThrowUtils;
 import com.shanyangcode.common.utils.JwtUtil;
 import io.jsonwebtoken.Claims;
 import io.micrometer.common.util.StringUtils;

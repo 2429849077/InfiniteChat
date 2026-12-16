@@ -1,4 +1,4 @@
-package com.shanyangcode.infintechatagent.model.dto;
+package com.shanyangcode.aiservice.model.dto;
 
 import lombok.Data;
 

@@ -1,11 +1,10 @@
-package com.shanyangcode.infintechatagent.controller;
+package com.shanyangcode.aiservice.controller;
 
-
-import com.shanyangcode.infintechatagent.Monitor.MonitorContext;
-import com.shanyangcode.infintechatagent.Monitor.MonitorContextHolder;
-import com.shanyangcode.infintechatagent.ai.AiChat;
-import com.shanyangcode.infintechatagent.model.dto.ChatRequest;
-import com.shanyangcode.infintechatagent.model.dto.KnowledgeRequest;
+import com.shanyangcode.aiservice.Monitor.MonitorContext;
+import com.shanyangcode.aiservice.Monitor.MonitorContextHolder;
+import com.shanyangcode.aiservice.ai.AiChat;
+import com.shanyangcode.aiservice.model.dto.ChatRequest;
+import com.shanyangcode.aiservice.model.dto.KnowledgeRequest;
 import dev.langchain4j.data.document.Document;
 import dev.langchain4j.data.document.Metadata;
 import dev.langchain4j.store.embedding.EmbeddingStoreIngestor;
@@ -13,10 +12,7 @@ import jakarta.annotation.Resource;
 import lombok.Synchronized;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Flux;
 
 import java.io.IOException;
@@ -27,6 +23,7 @@ import java.nio.file.StandardOpenOption;
 
 @RestController
 @Slf4j
+@RequestMapping("/api/ai")
 public class AiChatController {
 
     @Resource

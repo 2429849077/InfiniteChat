@@ -1,9 +1,7 @@
-package com.shanyangcode.UserServiceApplication.exception;
+package com.shanyangcode.common.exception;
 
-import com.shanyangcode.UserServiceApplication.common.BaseResponse;
-import com.shanyangcode.UserServiceApplication.common.ErrorCode;
-import com.shanyangcode.UserServiceApplication.common.ResultUtils;
-
+import com.shanyangcode.common.common.BaseResponse;
+import com.shanyangcode.common.common.ErrorCode;import com.shanyangcode.common.common.ResultUtils;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;

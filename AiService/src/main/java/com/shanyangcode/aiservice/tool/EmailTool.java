@@ -1,4 +1,4 @@
-package com.shanyangcode.infintechatagent.tool;
+package com.shanyangcode.aiservice.tool;
 
 import dev.langchain4j.agent.tool.Tool;
 import jakarta.annotation.Resource;

@@ -1,5 +1,3 @@
-package com.shanyangcode.infintechatagent.config;
-
 
 import java.util.List;
 

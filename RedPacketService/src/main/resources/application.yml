@@ -1,6 +1,8 @@
 spring:
+  config:
+    import: "optional:file:.env[.properties]"
   application:
-    name: GateWay
+    name: RedPacketService
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:49152/InfiniteChat?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
@@ -13,5 +15,9 @@ spring:
       port: 59000
       password: ${REDIS_PASSWORD}
       timeout: 30000
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:18375
 server:
   port: 8103

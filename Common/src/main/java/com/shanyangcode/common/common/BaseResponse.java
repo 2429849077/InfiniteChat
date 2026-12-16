@@ -1,4 +1,4 @@
-package com.shanyangcode.UserServiceApplication.common;
+package com.shanyangcode.common.common;
 
 import java.io.Serializable;
 

@@ -1,6 +1,7 @@
-package com.shanyangcode.UserServiceApplication.exception;
+package com.shanyangcode.common.exception;
 
-import com.shanyangcode.UserServiceApplication.common.ErrorCode;
+
+import com.shanyangcode.common.common.ErrorCode;
 
 /**
  * 自定义异常类

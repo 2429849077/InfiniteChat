@@ -1,4 +1,4 @@
-package com.shanyangcode.infintechatagent.Monitor;
+package com.shanyangcode.aiservice.Monitor;
 
 import lombok.extern.slf4j.Slf4j;
 

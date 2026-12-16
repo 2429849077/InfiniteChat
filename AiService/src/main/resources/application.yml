@@ -1,4 +1,6 @@
 spring:
+  config:
+    import: "optional:file:.env[.properties]"
   application:
     name: AiService
   profiles:
@@ -6,8 +8,8 @@ spring:
   mail:
     host: smtp.qq.com  # 以QQ邮箱为例
     port: 587
-    username: xxxxx # 你的发件账号
-    password: xxxxxxx # 你的SMTP授权码
+    username: ${MAIL_USERNAME} # 你的发件账号
+    password: ${MAIL_PASSWORD}  # 你的SMTP授权码
     properties:
       mail:
         smtp:
@@ -17,8 +19,6 @@ spring:
 
 server:
   port: 8105
-  servlet:
-    context-path: /api
 
 logging:
   level:
@@ -30,17 +30,16 @@ langchain4j:
     dashscope:
       chat-model:
         model-name: qwen-max
-        api-key: xxxxxxx
+        api-key: ${DASHSCOPE_API_KEY}
       streaming-chat-model:
         model-name: qwen-max
-        api-key: xxxxxxxx
+        api-key: ${DASHSCOPE_API_KEY}
       embedding-model:
         model-name: text-embedding-v4
-        api-key: xxxxxxxxxxxxxx
-
+        api-key: ${DASHSCOPE_API_KEY}
 
 bigmodel:
-  api-key: xxxxxxxxxxxxxxxx
+  api-key: ${BIGMODEL_API_KEY}
 
 
 management:

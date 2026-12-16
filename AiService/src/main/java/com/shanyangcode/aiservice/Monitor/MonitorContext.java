@@ -1,4 +1,4 @@
-package com.shanyangcode.infintechatagent.Monitor;
+package com.shanyangcode.aiservice.Monitor;
 
 import java.io.Serial;
 import java.io.Serializable;

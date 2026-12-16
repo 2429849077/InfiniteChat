@@ -1,9 +1,8 @@
-package com.shanyangcode.infintechatagent.ai;
+package com.shanyangcode.aiservice.ai;
 
-import com.shanyangcode.infintechatagent.config.McpToolConfig;
-import com.shanyangcode.infintechatagent.tool.EmailTool;
-import com.shanyangcode.infintechatagent.tool.RagTool;
-import com.shanyangcode.infintechatagent.tool.TimeTool;
+import com.shanyangcode.aiservice.tool.EmailTool;
+import com.shanyangcode.aiservice.tool.RagTool;
+import com.shanyangcode.aiservice.tool.TimeTool;
 import dev.langchain4j.community.store.memory.chat.redis.RedisChatMemoryStore;
 import dev.langchain4j.data.document.Document;
 import dev.langchain4j.data.document.loader.FileSystemDocumentLoader;

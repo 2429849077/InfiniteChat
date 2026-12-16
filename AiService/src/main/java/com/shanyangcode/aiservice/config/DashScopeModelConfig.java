@@ -1,9 +1,8 @@
-package com.shanyangcode.infintechatagent.config;
+package com.shanyangcode.aiservice.config;
 
 import java.util.List;
 
-
-import com.shanyangcode.infintechatagent.Monitor.AiModelMonitorListener;
+import com.shanyangcode.aiservice.Monitor.AiModelMonitorListener;
 import dev.langchain4j.community.model.dashscope.QwenChatModel;
 import dev.langchain4j.community.model.dashscope.QwenStreamingChatModel;
 import dev.langchain4j.model.chat.ChatModel;

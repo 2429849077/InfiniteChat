@@ -1,4 +1,4 @@
-package com.shanyangcode.infintechatagent.job;
+package com.shanyangcode.aiservice.job;
 
 import dev.langchain4j.data.document.Document;
 import dev.langchain4j.data.document.loader.FileSystemDocumentLoader;

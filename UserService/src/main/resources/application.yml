@@ -2,6 +2,8 @@ server:
   port: 8104
 
 spring:
+  config:
+    import: "optional:file:.env[.properties]"
   application:
     name: UserService
   datasource:
@@ -17,10 +19,10 @@ spring:
       password: ${REDIS_PASSWORD}
       timeout: 30000
   mail:
-    host: smtp.qq.com  # ?QQ????
+    host: smtp.qq.com  # 以QQ邮箱为例
     port: 587
-    username: ${MAIL_USERNAME} # ??????
-    password: ${MAIL_PASSWORD} # ??SMTP???
+    username: ${MAIL_USERNAME} # 你的发件账号
+    password: ${MAIL_PASSWORD} # 你的SMTP授权码
     properties:
       mail:
         smtp:
@@ -28,6 +30,10 @@ spring:
           starttls:
             enable: true
 
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:18375
 
 mybatis-plus:
   global-config:
