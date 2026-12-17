@@ -1,6 +1,6 @@
-package com.shanyangcode.UserServiceApplication.utils;
+package com.shanyangcode.userservice.utils;
 
-import com.shanyangcode.UserServiceApplication.constant.UserConstant;
+import com.shanyangcode.userservice.constant.UserConstant;
 
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;

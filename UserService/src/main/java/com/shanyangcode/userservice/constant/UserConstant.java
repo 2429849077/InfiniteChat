@@ -1,7 +1,5 @@
-package com.shanyangcode.UserServiceApplication.constant;
+package com.shanyangcode.userservice.constant;
 
-
-import java.util.concurrent.TimeUnit;
 
 public class UserConstant {
 

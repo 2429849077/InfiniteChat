@@ -1,4 +1,4 @@
-package com.shanyangcode.UserServiceApplication.utils;
+package com.shanyangcode.userservice.utils;
 
 import java.util.Random;
 

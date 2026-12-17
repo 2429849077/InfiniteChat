@@ -1,12 +1,12 @@
-package com.shanyangcode.UserServiceApplication.controller;
+package com.shanyangcode.userservice.controller;
 
-import com.shanyangcode.UserServiceApplication.constant.UserConstant;
-import com.shanyangcode.UserServiceApplication.model.dto.UserLoginCodeRequest;
-import com.shanyangcode.UserServiceApplication.model.dto.UserLoginPasswordRequest;
-import com.shanyangcode.UserServiceApplication.model.dto.UserRegisterRequest;
-import com.shanyangcode.UserServiceApplication.model.vo.LoginAndRegisterResponse;
-import com.shanyangcode.UserServiceApplication.model.vo.TokenResponse;
-import com.shanyangcode.UserServiceApplication.service.UserService;
+import com.shanyangcode.userservice.constant.UserConstant;
+import com.shanyangcode.userservice.model.dto.UserLoginCodeRequest;
+import com.shanyangcode.userservice.model.dto.UserLoginPasswordRequest;
+import com.shanyangcode.userservice.model.dto.UserRegisterRequest;
+import com.shanyangcode.userservice.model.vo.LoginAndRegisterResponse;
+import com.shanyangcode.userservice.model.vo.TokenResponse;
+import com.shanyangcode.userservice.service.UserService;
 
 import com.shanyangcode.common.common.BaseResponse;
 import com.shanyangcode.common.common.ErrorCode;
@@ -66,5 +66,10 @@ public class UserController {
         String refreshToken = request.getHeader("Refresh-Token");
         ThrowUtils.throwIf(StringUtils.isBlank(refreshToken), ErrorCode.PARAMS_ERROR);
         return ResultUtils.success(userService.refreshToken(refreshToken));
+    }
+
+    @GetMapping("/refresh/uri")
+    public BaseResponse<String> refreshUri(@RequestParam Long userId) {
+        return ResultUtils.success(userService.refreshUri(userId));
     }
 }

@@ -1,4 +1,4 @@
-package com.shanyangcode.UserServiceApplication.model.vo;
+package com.shanyangcode.userservice.model.vo;
 
 import lombok.Data;
 
@@ -20,5 +20,7 @@ public class LoginAndRegisterResponse {
     private String accessToken;
 
     private String refreshToken;
+
+    private String nettyUri;
 
 }
