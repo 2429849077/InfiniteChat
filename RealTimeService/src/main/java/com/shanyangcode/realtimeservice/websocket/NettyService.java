@@ -53,7 +53,7 @@ public class NettyService {
                     protected void initChannel(SocketChannel socketChannel) {
                         //管道处理器链
                         ChannelPipeline channelPipeline = socketChannel.pipeline();
-                        channelPipeline.addLast(new IdleStateHandler(10, 0, 0));
+                        channelPipeline.addLast(new IdleStateHandler(6000, 0, 0));
                         channelPipeline.addLast(new HttpServerCodec());                 //Http请求编解码器
 
                         channelPipeline.addLast(new HttpObjectAggregator(65536));   //聚合Http请求，最大长度64KB

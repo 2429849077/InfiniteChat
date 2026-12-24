@@ -1,11 +1,13 @@
 package com.shanyangcode.userservice.controller;
 
 import com.shanyangcode.userservice.constant.UserConstant;
+import com.shanyangcode.userservice.model.dto.UpdateAvatarRequest;
 import com.shanyangcode.userservice.model.dto.UserLoginCodeRequest;
 import com.shanyangcode.userservice.model.dto.UserLoginPasswordRequest;
 import com.shanyangcode.userservice.model.dto.UserRegisterRequest;
 import com.shanyangcode.userservice.model.vo.LoginAndRegisterResponse;
 import com.shanyangcode.userservice.model.vo.TokenResponse;
+import com.shanyangcode.userservice.model.vo.UploadUrlResponse;
 import com.shanyangcode.userservice.service.UserService;
 
 import com.shanyangcode.common.common.BaseResponse;
@@ -71,5 +73,15 @@ public class UserController {
     @GetMapping("/refresh/uri")
     public BaseResponse<String> refreshUri(@RequestParam Long userId) {
         return ResultUtils.success(userService.refreshUri(userId));
+    }
+
+    @GetMapping("/uploadUrl")
+    public BaseResponse<UploadUrlResponse> getUploadUrl(@RequestParam String fileName) {
+        return ResultUtils.success(userService.uploadUrl(fileName));
+    }
+
+    @PostMapping("/update/avatar")
+    public BaseResponse<Boolean> updateAvatar(@RequestBody UpdateAvatarRequest updateAvatarRequest)  {
+        return ResultUtils.success(userService.updateAvatar(updateAvatarRequest));
     }
 }

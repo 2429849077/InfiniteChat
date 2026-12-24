@@ -1,6 +1,6 @@
 package com.shanyangcode.userservice.mapper;
 
-import com.shanyangcode.userservice.model.User;
+import com.shanyangcode.userservice.model.entity.User;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**

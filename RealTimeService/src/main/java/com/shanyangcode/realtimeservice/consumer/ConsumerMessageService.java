@@ -6,30 +6,38 @@ import com.shanyangcode.common.constant.SessionTypeConstant;
 import com.shanyangcode.common.model.dto.MessageRequest;
 import com.shanyangcode.common.model.vo.MessageResponse;
 import com.shanyangcode.common.utils.FormatDateUtil;
+import com.shanyangcode.realtimeservice.client.UserServiceClient;
 import com.shanyangcode.realtimeservice.websocket.ChannelManager;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelFutureListener;
 import io.netty.handler.codec.http.websocketx.TextWebSocketFrame;
+import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 
 @Service
 @Slf4j
 public class ConsumerMessageService {
 
-    @KafkaListener(topics = "message-topic", groupId = "infinite-chat-push-group-0")
+
+    @Resource
+    private UserServiceClient userServiceClient;
+
+
+    @KafkaListener(topics = "push-topic", groupId = "infinite-chat-push-group-0")
     public void consume(String message) {
-        System.out.println("收到消息：" + message);
         MessageRequest messageRequest = JSONUtil.toBean(message, MessageRequest.class);
-        System.out.println("收到消息：" + messageRequest);
         if (messageRequest.getSessionType() == SessionTypeConstant.SIGNAL_TYPE) {
             signalMessage(messageRequest);
         } else if (messageRequest.getSessionType() == SessionTypeConstant.GROUP_TYPE) {
             groupMessage(messageRequest);
         }
     }
+
 
     public void signalMessage(MessageRequest messageRequest) {
         MessageResponse messageResponse = createMessageResponse(messageRequest);
@@ -39,7 +47,11 @@ public class ConsumerMessageService {
     }
 
     public void groupMessage(MessageRequest messageRequest) {
-        // todo
+        List<Long> receiveUserIds = userServiceClient.getUserIdBySessionId(messageRequest.getSessionId());
+        MessageResponse messageResponse = createMessageResponse(messageRequest);
+        for (Long receiveUserId : receiveUserIds) {
+            pushMessageToUser(messageResponse, receiveUserId);
+        }
     }
 
     public MessageResponse createMessageResponse(MessageRequest messageRequest) {
@@ -47,7 +59,6 @@ public class ConsumerMessageService {
         BeanUtil.copyProperties(messageRequest, messageResponse);
         messageResponse.setCreatedTime(FormatDateUtil.formatDate(messageRequest.getCreatedTime()));
         return messageResponse;
-
     }
 
     public void pushMessageToUser(MessageResponse messageResponse, Long receiverId) {
