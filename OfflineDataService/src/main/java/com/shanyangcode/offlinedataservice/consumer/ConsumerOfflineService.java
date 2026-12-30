@@ -3,7 +3,6 @@ package com.shanyangcode.offlinedataservice.consumer;
 import cn.hutool.json.JSONUtil;
 import com.shanyangcode.common.model.dto.MessageRequest;
 
-import com.shanyangcode.offlinedataservice.mapper.MessageMapper;
 import com.shanyangcode.offlinedataservice.service.MessageService;
 import jakarta.annotation.Resource;
 import org.springframework.kafka.annotation.KafkaListener;

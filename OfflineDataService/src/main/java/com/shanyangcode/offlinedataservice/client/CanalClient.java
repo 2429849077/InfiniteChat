@@ -1,13 +1,16 @@
 package com.shanyangcode.offlinedataservice.client;
 
 
+import java.text.SimpleDateFormat;
 import java.util.*;
 
+import com.alibaba.fastjson2.JSON;
 import com.alibaba.otter.canal.client.CanalConnector;
 import com.alibaba.otter.canal.protocol.CanalEntry;
 
 
 import com.alibaba.otter.canal.protocol.Message;
+import com.shanyangcode.common.constant.CommonConstant;
 import com.shanyangcode.common.model.dto.MessageBody;
 import com.shanyangcode.common.model.vo.MessageResponse;
 
@@ -16,6 +19,9 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.dao.DataAccessException;
+import org.springframework.data.redis.core.RedisOperations;
+import org.springframework.data.redis.core.SessionCallback;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Component;
 
@@ -224,6 +230,7 @@ public class CanalClient implements CommandLineRunner {
         // 1. 构建完整的消息对象
         MessageResponse messageResponse = buildMessageFromMap(map);
         log.info("消息体：{}", messageResponse);
+        storeMessageToRedis(messageResponse);
 
     }
 
@@ -247,5 +254,42 @@ public class CanalClient implements CommandLineRunner {
         }
         messageResponse.setBody(body);
         return messageResponse;
+    }
+
+    private static final ThreadLocal<SimpleDateFormat> DATE_FORMATTER = ThreadLocal.withInitial(() -> {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        sdf.setTimeZone(TimeZone.getTimeZone("Asia/Shanghai"));
+        return sdf;
+    });
+
+
+    private void storeMessageToRedis(MessageResponse messageResponse) {
+        String key = CommonConstant.SESSION_KEY_REDIS + messageResponse.getSessionId();
+        String messageJson = JSON.toJSONString(messageResponse);
+
+        try {
+            double score = DATE_FORMATTER.get().parse(messageResponse.getCreatedTime()).getTime();
+            long cutoff = System.currentTimeMillis() - CommonConstant.SEVEN_DAYS_MILLIS;
+
+            stringRedisTemplate.executePipelined(new SessionCallback<>() {
+                @Override
+                @SuppressWarnings("NullableProblems")
+                public <K, V> Object execute(RedisOperations<K, V> operations) throws DataAccessException {
+                    StringRedisTemplate template = (StringRedisTemplate) operations;
+                    // 写入消息
+                    template.opsForZSet().add(key, messageJson, score);
+                    // 清理 7 天前的数据
+                    template.opsForZSet().removeRangeByScore(key, 0, cutoff);
+                    return null;
+                }
+            });
+
+            log.debug("消息已存入Redis, sessionId={}, messageId={}",
+                    messageResponse.getSessionId(), messageResponse.getMessageId());
+
+        } catch (Exception e) {
+            log.error("存储消息到Redis失败, sessionId={}, messageId={}",
+                    messageResponse.getSessionId(), messageResponse.getMessageId(), e);
+        }
     }
 }

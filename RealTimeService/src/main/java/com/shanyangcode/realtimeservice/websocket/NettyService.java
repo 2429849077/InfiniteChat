@@ -59,7 +59,7 @@ public class NettyService {
                         channelPipeline.addLast(new HttpObjectAggregator(65536));   //聚合Http请求，最大长度64KB
                         channelPipeline.addLast(new WebSocketAuthHeader(stringRedisTemplate));  //验证
                         channelPipeline.addLast(new WebSocketServerProtocolHandler("/ws/netty"));   //处理WebSocket握手和帧，路径
-                        channelPipeline.addLast(new WebSocketHandler(kafkaTemplate));        //自己的业务处理器
+                        channelPipeline.addLast(new WebSocketHandler(kafkaTemplate,stringRedisTemplate));        //自己的业务处理器
                     }
                 });
 

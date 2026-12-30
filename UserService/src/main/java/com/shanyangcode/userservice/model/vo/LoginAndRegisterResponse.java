@@ -23,4 +23,6 @@ public class LoginAndRegisterResponse {
 
     private String nettyUri;
 
+    private Long offlineTime;
+
 }
