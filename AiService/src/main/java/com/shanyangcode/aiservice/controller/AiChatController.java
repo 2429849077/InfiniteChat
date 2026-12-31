@@ -3,13 +3,12 @@ package com.shanyangcode.aiservice.controller;
 import com.shanyangcode.aiservice.Monitor.MonitorContext;
 import com.shanyangcode.aiservice.Monitor.MonitorContextHolder;
 import com.shanyangcode.aiservice.ai.AiChat;
-import com.shanyangcode.aiservice.model.dto.ChatRequest;
 import com.shanyangcode.aiservice.model.dto.KnowledgeRequest;
+import com.shanyangcode.common.model.dto.ChatRequest;
 import dev.langchain4j.data.document.Document;
 import dev.langchain4j.data.document.Metadata;
 import dev.langchain4j.store.embedding.EmbeddingStoreIngestor;
 import jakarta.annotation.Resource;
-import lombok.Synchronized;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
@@ -105,6 +104,11 @@ public class AiChatController {
         }
     }
 
+
+    @GetMapping("/summary")
+    public String chatSummary(@RequestParam String historyLog) {
+        return aiChat.chatSummary(historyLog);
+    }
 
 
     private synchronized boolean appendToFile(String content, String sourceName) {

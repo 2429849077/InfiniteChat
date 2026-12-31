@@ -18,13 +18,13 @@ spring:
       discovery:
         server-addr: localhost:18375
 
-  pgvector:
-    database: dp
-    host: localhost
-    port : 54328
-    user: root
-    password: e65K4t7z1
-    table: agent_embedding
+pgvector:
+  database: dp
+  host: localhost
+  port : 54328
+  user: root
+  password: e65K4t7z1
+  table: agent_embedding
 
 rag:
   docs-path: AiService/src/main/resources/docs

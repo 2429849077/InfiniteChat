@@ -6,6 +6,7 @@ import com.shanyangcode.common.model.dto.MessageRequest;
 import com.shanyangcode.common.model.vo.MessageResponse;
 import com.shanyangcode.offlinedataservice.model.dto.HistoryMessageRequest;
 import com.shanyangcode.offlinedataservice.model.dto.OfflineMessageRequest;
+import com.shanyangcode.offlinedataservice.model.dto.SessionSummaryRequest;
 import com.shanyangcode.offlinedataservice.model.entity.Message;
 
 import java.util.List;
@@ -27,4 +28,5 @@ public interface MessageService extends IService<Message> {
      */
     List<MessageResponse> getHistoryMessages(HistoryMessageRequest request);
 
+    String getSummary(SessionSummaryRequest sessionSummaryRequest);
 }

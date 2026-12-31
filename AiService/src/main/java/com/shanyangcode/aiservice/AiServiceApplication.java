@@ -4,8 +4,8 @@ import dev.langchain4j.community.store.embedding.redis.spring.RedisEmbeddingStor
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-
-@SpringBootApplication(exclude = {RedisEmbeddingStoreAutoConfiguration.class})
+//@SpringBootApplication(exclude = {DataSourceAutoConfiguration.class}, scanBasePackages = {"com.shanyangcode.gateway", "com.shanyangcode.common"})
+@SpringBootApplication(exclude = {RedisEmbeddingStoreAutoConfiguration.class}, scanBasePackages = {"com.shanyangcode.aiservice", "com.shanyangcode.common"})
 public class AiServiceApplication {
 
     public static void main(String[] args) {
