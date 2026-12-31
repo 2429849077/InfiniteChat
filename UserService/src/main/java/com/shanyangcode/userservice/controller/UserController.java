@@ -91,9 +91,4 @@ public class UserController {
     public Map<Long, String> getUserNickName(@RequestParam("sessionId")  Long sessionId) {
         return userService.getUserNickName(sessionId);
     }
-
-    @PostMapping("/summary")
-    public BaseResponse<String> chatSummary(@RequestBody SessionSummaryRequest sessionSummaryRequest) {
-        return ResultUtils.success(messageService.getSummary(sessionSummaryRequest));
-    }
 }
